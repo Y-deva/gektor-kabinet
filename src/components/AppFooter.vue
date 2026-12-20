@@ -18,8 +18,9 @@
 
 <style scoped>
 .site-footer {
-  border-top: 1px solid rgb(24 33 29 / 8%);
-  background: rgb(255 255 255 / 40%);
+  border-top: 1px solid var(--line);
+  background: #1f2532;
+  color: #c9ced8;
 }
 
 .footer-inner {
@@ -39,39 +40,40 @@
 .footer-mark {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #4c5a78;
+  border-radius: var(--radius-sm);
   background: var(--brand);
   color: #fff;
-  font-size: 13px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .footer-title {
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.2;
-  color: var(--ink-strong);
+  color: #fff;
 }
 
 .footer-sub {
   margin-top: 2px;
   font-size: 10.5px;
-  color: var(--muted);
+  color: #8f97a5;
 }
 
 .footer-note {
   margin-left: auto;
   font-size: 11.5px;
   line-height: 1.4;
-  color: var(--muted);
+  color: #8f97a5;
 }
 
 .footer-meta {
   font-size: 11.5px;
-  font-weight: 600;
-  color: var(--muted-strong);
+  font-weight: 500;
+  color: #c9ced8;
   white-space: nowrap;
 }
 

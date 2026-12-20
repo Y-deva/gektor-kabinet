@@ -60,34 +60,35 @@ defineProps<{
 
 <style scoped>
 .payment-card {
-  padding: 24px 24px 22px;
+  padding: 24px;
 }
 
 .invoice-box {
   display: flex;
   align-items: center;
   gap: 11px;
-  margin-top: 18px;
-  padding: 12px 13px;
+  margin-top: 16px;
+  padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   background: var(--surface-soft);
 }
 
 .invoice-icon {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--brand-line);
+  border-radius: var(--radius-sm);
   background: var(--brand-soft);
   color: var(--brand);
   flex: 0 0 auto;
 }
 
 .invoice-icon svg {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
   fill: none;
   stroke: currentcolor;
   stroke-width: 1.7;
@@ -101,7 +102,7 @@ defineProps<{
 
 .invoice-name {
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-strong);
   overflow-wrap: anywhere;
 }
@@ -115,12 +116,13 @@ defineProps<{
 
 .invoice-tag {
   margin-left: auto;
-  padding: 3px 7px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   color: var(--muted-strong);
   flex: 0 0 auto;
 }
@@ -144,7 +146,7 @@ defineProps<{
   border-top: 1px solid var(--line);
   font-size: 12.5px;
   line-height: 1.5;
-  color: var(--muted-strong);
+  color: var(--muted);
 }
 
 .training-note {
@@ -153,9 +155,9 @@ defineProps<{
   gap: 7px;
   margin-top: 12px;
   padding: 10px 12px;
-  border: 1px dashed var(--amber-line);
-  border-radius: 12px;
-  background: #fffcf4;
+  border: 1px solid var(--amber-line);
+  border-radius: var(--radius-sm);
+  background: var(--amber-bg);
   color: var(--amber-ink);
 }
 

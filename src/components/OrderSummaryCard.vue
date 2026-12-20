@@ -35,8 +35,6 @@ const statusTone = computed(() => {
 
 <template>
   <section id="order" class="card summary-card" aria-labelledby="order-title">
-    <div class="summary-glow" aria-hidden="true"></div>
-
     <div class="summary-head">
       <div>
         <p class="section-eyebrow">Карточка заявки</p>
@@ -106,24 +104,10 @@ const statusTone = computed(() => {
 
 <style scoped>
 .summary-card {
-  position: relative;
-  overflow: hidden;
-  padding: 26px 28px 28px;
-}
-
-.summary-glow {
-  position: absolute;
-  top: -140px;
-  right: -110px;
-  width: 360px;
-  height: 360px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(217 243 111 / 45%), transparent 66%);
-  pointer-events: none;
+  padding: 24px 26px 26px;
 }
 
 .summary-head {
-  position: relative;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -131,10 +115,10 @@ const statusTone = computed(() => {
 }
 
 .order-title {
-  font-size: clamp(26px, 3.2vw, 34px);
-  font-weight: 760;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   color: var(--ink-strong);
 }
 
@@ -153,18 +137,17 @@ const statusTone = computed(() => {
 }
 
 .summary-grid {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
-  gap: 28px;
-  margin-top: 24px;
-  padding-top: 24px;
+  gap: 24px;
+  margin-top: 20px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
 }
 
 .total-label {
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--muted);
 }
@@ -178,9 +161,9 @@ const statusTone = computed(() => {
 }
 
 .total-value {
-  font-size: clamp(40px, 5.4vw, 62px);
-  font-weight: 760;
-  letter-spacing: -0.045em;
+  font-size: clamp(36px, 4.6vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
   line-height: 1;
   color: var(--ink-strong);
   font-variant-numeric: tabular-nums;
@@ -203,9 +186,9 @@ const statusTone = computed(() => {
 }
 
 .progress-block {
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
   background: var(--surface-soft);
 }
 
@@ -218,37 +201,35 @@ const statusTone = computed(() => {
 
 .progress-title {
   font-size: 12.5px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--ink);
 }
 
 .progress-count {
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--brand);
   font-variant-numeric: tabular-nums;
 }
 
 .progress-bar {
   display: flex;
-  gap: 5px;
-  margin-top: 12px;
+  gap: 4px;
+  margin-top: 10px;
 }
 
 .progress-seg {
   flex: 1 1 0;
-  height: 12px;
+  height: 10px;
   min-width: 6px;
-  border-radius: 4px;
-  background:
-    repeating-linear-gradient(135deg, rgb(209 140 31 / 22%) 0 3px, transparent 3px 6px),
-    var(--amber-bg);
   border: 1px solid var(--amber-line);
+  border-radius: 2px;
+  background: var(--amber-bg);
 }
 
 .progress-seg.is-matched {
-  background: linear-gradient(180deg, #1d7759 0%, var(--brand) 100%);
   border-color: var(--brand);
+  background: var(--brand);
 }
 
 .progress-legend {
@@ -267,10 +248,10 @@ const statusTone = computed(() => {
 }
 
 .legend-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 3px;
   display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
 }
 
 .legend-dot.is-matched {
@@ -297,7 +278,7 @@ const statusTone = computed(() => {
 
 @media (max-width: 560px) {
   .summary-card {
-    padding: 20px 18px 22px;
+    padding: 20px 18px 20px;
   }
 
   .summary-head {
@@ -310,7 +291,7 @@ const statusTone = computed(() => {
   }
 
   .total-value {
-    font-size: clamp(36px, 11vw, 48px);
+    font-size: clamp(34px, 10vw, 44px);
   }
 }
 </style>

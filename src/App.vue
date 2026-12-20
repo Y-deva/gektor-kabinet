@@ -53,28 +53,28 @@ const { scenarioId, view, copy, selectScenario } = useScenario();
 
 .page-main {
   flex: 1;
-  padding: 22px 0 44px;
+  padding: 24px 0 56px;
 }
 
 .layout {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  margin-top: 18px;
+  gap: 24px;
+  margin-top: 20px;
 }
 
 .top-grid,
 .details-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
-  gap: 20px;
+  gap: 24px;
   align-items: start;
 }
 
 .side-stack {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 @media (max-width: 980px) {

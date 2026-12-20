@@ -81,44 +81,36 @@ const etaText = computed(() => {
 <style scoped>
 .item-card {
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) auto;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
   gap: 6px 14px;
-  padding: 17px 18px;
+  padding: 16px;
   border: 1px solid var(--line);
-  border-radius: 17px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
-  transition:
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
-}
-
-.item-card:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-soft);
 }
 
 .item-card.is-pending {
   border-color: var(--amber-line);
-  background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+  background: var(--amber-bg);
 }
 
 .item-number {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: var(--radius-sm);
   background: var(--surface-soft);
-  color: var(--muted-strong);
+  color: var(--muted);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .item-card.is-pending .item-number {
   border-color: var(--amber-line);
-  background: var(--amber-bg);
+  background: var(--surface);
   color: var(--amber-ink);
 }
 
@@ -136,7 +128,7 @@ const etaText = computed(() => {
 
 .item-name {
   font-size: 14.5px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.35;
   color: var(--ink-strong);
   overflow-wrap: anywhere;
@@ -150,8 +142,7 @@ const etaText = computed(() => {
 }
 
 .demo-tag {
-  font-size: 10.5px;
-  padding: 4px 8px;
+  font-size: 11px;
   color: var(--muted);
 }
 
@@ -169,7 +160,7 @@ const etaText = computed(() => {
   gap: 5px;
   margin-top: 8px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   color: var(--brand);
 }
@@ -202,8 +193,8 @@ const etaText = computed(() => {
 
 .item-total {
   font-size: 15.5px;
-  font-weight: 750;
-  letter-spacing: -0.015em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ink-strong);
   font-variant-numeric: tabular-nums;
 }
@@ -220,7 +211,7 @@ const etaText = computed(() => {
 
 @media (max-width: 680px) {
   .item-card {
-    grid-template-columns: 36px minmax(0, 1fr);
+    grid-template-columns: 34px minmax(0, 1fr);
     padding: 14px;
   }
 

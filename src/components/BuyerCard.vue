@@ -51,7 +51,7 @@ defineProps<{
 .buyer-name {
   margin-top: 12px;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.35;
   color: var(--ink-strong);
 }
@@ -76,7 +76,7 @@ defineProps<{
 
 .requisite-row dd {
   font-size: 12.5px;
-  font-weight: 550;
+  font-weight: 500;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
@@ -90,7 +90,8 @@ defineProps<{
 .buyer-note {
   margin-top: 12px;
   padding: 10px 12px;
-  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
   background: var(--surface-soft);
   font-size: 11.5px;
   line-height: 1.45;

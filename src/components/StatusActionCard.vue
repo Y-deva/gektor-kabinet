@@ -103,7 +103,7 @@ const timeline = computed(() => {
 }
 
 .status-title {
-  font-size: 23px;
+  font-size: 22px;
 }
 
 .status-summary {
@@ -111,15 +111,15 @@ const timeline = computed(() => {
   margin-top: 7px;
   font-size: 14px;
   line-height: 1.55;
-  color: var(--muted-strong);
+  color: var(--muted);
 }
 
 .status-detail {
   margin-top: 14px;
   padding-left: 13px;
-  border-left: 3px solid var(--brand-line);
+  border-left: 3px solid var(--brand);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -130,9 +130,9 @@ const timeline = computed(() => {
   gap: 12px;
   margin-top: 18px;
   padding: 14px 16px;
-  border: 1px solid var(--brand-line);
-  border-radius: 16px;
-  background: var(--brand-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
 }
 
 .action-box.is-required {
@@ -143,15 +143,17 @@ const timeline = computed(() => {
 .action-icon {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: rgb(255 255 255 / 70%);
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   color: var(--brand);
   flex: 0 0 auto;
 }
 
 .action-box.is-required .action-icon {
+  border-color: var(--attention-line);
   color: var(--attention-ink);
 }
 
@@ -160,15 +162,15 @@ const timeline = computed(() => {
   height: 18px;
   fill: none;
   stroke: currentcolor;
-  stroke-width: 1.8;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .action-label {
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--brand);
 }
@@ -194,8 +196,8 @@ const timeline = computed(() => {
 
 .next-label {
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
   white-space: nowrap;
@@ -204,7 +206,7 @@ const timeline = computed(() => {
 .next-text {
   font-size: 13px;
   line-height: 1.5;
-  color: var(--muted-strong);
+  color: var(--muted);
 }
 
 .timeline-block {
@@ -215,7 +217,7 @@ const timeline = computed(() => {
 
 .timeline-title {
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -238,11 +240,10 @@ const timeline = computed(() => {
 .timeline-step:not(:last-child)::after {
   content: '';
   position: absolute;
-  top: 14px;
-  left: 32px;
+  top: 13px;
+  left: 31px;
   right: -4px;
-  height: 2px;
-  border-radius: 2px;
+  height: 1px;
   background: var(--line);
 }
 
@@ -253,14 +254,14 @@ const timeline = computed(() => {
 .timeline-marker {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 1.5px solid var(--line-strong);
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
   background: var(--surface);
   color: var(--muted);
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   flex: 0 0 auto;
@@ -268,11 +269,11 @@ const timeline = computed(() => {
 }
 
 .timeline-marker svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   fill: none;
   stroke: currentcolor;
-  stroke-width: 2;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -285,9 +286,9 @@ const timeline = computed(() => {
 
 .timeline-step.is-current .timeline-marker {
   border-color: var(--brand);
-  background: var(--lime);
-  color: var(--ink-strong);
-  box-shadow: 0 0 0 4px rgb(217 243 111 / 40%);
+  background: var(--brand);
+  color: #fff;
+  box-shadow: none;
 }
 
 .timeline-copy {
@@ -300,7 +301,7 @@ const timeline = computed(() => {
 
 .timeline-label {
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1.3;
   color: var(--muted-strong);
 }
@@ -311,7 +312,7 @@ const timeline = computed(() => {
 
 .timeline-step.is-current .timeline-label {
   color: var(--ink-strong);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .timeline-hint {
@@ -342,11 +343,11 @@ const timeline = computed(() => {
   }
 
   .timeline-step:not(:last-child)::after {
-    top: 30px;
+    top: 29px;
     bottom: -2px;
     left: 13px;
     right: auto;
-    width: 2px;
+    width: 1px;
     height: auto;
   }
 

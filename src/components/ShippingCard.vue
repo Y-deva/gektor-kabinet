@@ -101,36 +101,38 @@ function formatIds(ids: number[]): string {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 11px 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
   background: var(--surface-soft);
 }
 
 .shipping-row.is-pending {
   border-color: var(--amber-line);
-  background: #fffdf8;
+  background: var(--amber-bg);
 }
 
 .shipping-icon {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--brand-line);
+  border-radius: var(--radius-sm);
   background: var(--brand-soft);
   color: var(--brand);
   flex: 0 0 auto;
 }
 
 .shipping-row.is-pending .shipping-icon {
-  background: var(--amber-bg);
+  border-color: var(--amber-line);
+  background: var(--surface);
   color: var(--amber-ink);
 }
 
 .shipping-icon svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   fill: none;
   stroke: currentcolor;
   stroke-width: 1.6;
@@ -144,9 +146,13 @@ function formatIds(ids: number[]): string {
 
 .shipping-eta {
   font-size: 12.5px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.4;
   color: var(--ink-strong);
+}
+
+.shipping-row.is-pending .shipping-eta {
+  color: var(--amber-ink);
 }
 
 .shipping-ids {

@@ -58,7 +58,7 @@ const subtitle = computed(() => {
 
 <style scoped>
 .items-section {
-  padding: 24px 24px 22px;
+  padding: 24px;
 }
 
 .items-head {
@@ -80,20 +80,20 @@ const subtitle = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 10px;
+  padding: 4px 8px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--surface-soft);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--muted-strong);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
   white-space: nowrap;
 }
 
 .count-chip i {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 1px;
   background: var(--neutral-dot);
 }
 
@@ -114,8 +114,8 @@ const subtitle = computed(() => {
 .items-list {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  margin-top: 18px;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 .items-total {
@@ -126,13 +126,13 @@ const subtitle = computed(() => {
   margin-top: 16px;
   padding: 16px 18px;
   border: 1px solid var(--brand-line);
-  border-radius: 17px;
-  background: linear-gradient(135deg, #f0f7f3 0%, #e9f3ee 100%);
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
 }
 
 .items-total-label {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-strong);
 }
 
@@ -140,13 +140,13 @@ const subtitle = computed(() => {
   margin-top: 3px;
   font-size: 12px;
   line-height: 1.45;
-  color: var(--muted-strong);
+  color: var(--muted);
 }
 
 .items-total-value {
-  font-size: clamp(22px, 3vw, 29px);
-  font-weight: 760;
-  letter-spacing: -0.03em;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   color: var(--ink-strong);
   white-space: nowrap;
