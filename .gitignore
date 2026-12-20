@@ -8,3 +8,12 @@ coverage/
 .env.*
 !.env.example
 *.log
+.venv/
+backend/.venv/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.sqlite3
+*.sqlite3-*

@@ -18,6 +18,7 @@
         <a class="nav-link is-active" href="#order" aria-current="location">Заявка</a>
         <a class="nav-link" href="#items">Позиции</a>
         <a class="nav-link" href="#payment">Оплата</a>
+        <a class="nav-link" href="#web3">Web3</a>
       </nav>
 
       <div class="header-account">

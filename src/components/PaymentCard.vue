@@ -44,7 +44,9 @@ defineProps<{
       {{ copy.invoiceLabel }}
     </a>
 
-    <p class="invoice-hint">{{ view.invoiceFilename }} · учебный документ, оплата не проводится</p>
+    <p class="invoice-hint">
+      {{ view.invoiceFilename }} · учебный документ, реальные средства не списываются
+    </p>
 
     <p class="payment-note">{{ copy.paymentNote }}</p>
 

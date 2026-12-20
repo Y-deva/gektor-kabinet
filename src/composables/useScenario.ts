@@ -1,12 +1,9 @@
-import { computed, ref, watch } from 'vue';
-import rawOrder from '../data/order.json';
-import { parseOrder } from '../domain/order';
-import { buildOrderView } from '../domain/view';
+import { computed, ref, watch, type Ref } from 'vue';
+import { buildOrderView, type OrderView } from '../domain/view';
 import { DEMO_SCENARIOS, SCENARIO_IDS, isScenarioId } from '../domain/scenarios';
-import { getScenarioCopy } from '../domain/copy';
-import type { ScenarioId } from '../domain/types';
+import { getScenarioCopy, type ScenarioCopy } from '../domain/copy';
+import type { Order, ScenarioId } from '../domain/types';
 
-const baseOrder = parseOrder(rawOrder);
 const DEFAULT_SCENARIO: ScenarioId = 'sourcing';
 
 function readScenarioFromUrl(): ScenarioId {
@@ -34,12 +31,16 @@ function writeScenarioToUrl(id: ScenarioId): void {
   }
 }
 
-export function useScenario() {
+export function useScenario(order: Ref<Order | null>) {
   const scenarioId = ref<ScenarioId>(readScenarioFromUrl());
 
   const scenarios = computed(() => SCENARIO_IDS.map((id) => DEMO_SCENARIOS[id]));
-  const view = computed(() => buildOrderView(baseOrder, scenarioId.value));
-  const copy = computed(() => getScenarioCopy(view.value));
+  const view = computed<OrderView | null>(() =>
+    order.value ? buildOrderView(order.value, scenarioId.value) : null,
+  );
+  const copy = computed<ScenarioCopy | null>(() =>
+    view.value ? getScenarioCopy(view.value) : null,
+  );
 
   watch(
     scenarioId,
@@ -56,7 +57,6 @@ export function useScenario() {
   }
 
   return {
-    baseOrder,
     scenarioId,
     scenarios,
     view,
