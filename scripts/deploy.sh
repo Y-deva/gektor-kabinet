@@ -46,8 +46,12 @@ ssh -i "$DEPLOY_SSH_KEY" -p "$SSH_PORT" -o BatchMode=yes \
   "${DEPLOY_USER}@${DEPLOY_HOST}" \
   "install -d -m 0755 '${DEPLOY_PATH}'"
 
-rsync -az --delete --chmod=D755,F644 \
-  -e "ssh -i '$DEPLOY_SSH_KEY' -p '$SSH_PORT' -o BatchMode=yes" \
-  dist/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
+tar -C dist -czf - . | ssh -i "$DEPLOY_SSH_KEY" -p "$SSH_PORT" -o BatchMode=yes \
+  "${DEPLOY_USER}@${DEPLOY_HOST}" \
+  "set -eu; install -d -m 0755 '${DEPLOY_PATH}'; \
+   find '${DEPLOY_PATH}' -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +; \
+   tar -xzf - --no-same-owner --no-same-permissions -C '${DEPLOY_PATH}'; \
+   chmod -R u=rwX,go=rX '${DEPLOY_PATH}'; \
+   if [ \"\$(id -u)\" = 0 ]; then chown -R root:root '${DEPLOY_PATH}'; fi"
 
 echo "==> Done. Static files are in ${DEPLOY_PATH}."
